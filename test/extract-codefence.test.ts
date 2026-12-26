@@ -8,3 +8,13 @@ test("extractCodefence 1", () => {
 test("extractCodefence 2", () => {
   expect(extractCodefence("```\nconsole.log('hello')\n```")).toBe("console.log('hello')")
 })
+
+test("keeps literal backticks inside the first fenced block", () => {
+  const code = 'const delimiter = "```"\nconsole.log(delimiter)'
+  const markdown = ["```ts", code, "```", "```ts", "other()", "```"].join("\n")
+  expect(extractCodefence(markdown)).toBe(code)
+})
+
+test("still extracts a single-line fence before a multiline block", () => {
+  expect(extractCodefence("```first()```\n```ts\nother()\n```")).toBe("first()")
+})
